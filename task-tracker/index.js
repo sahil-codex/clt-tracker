@@ -35,7 +35,7 @@ if(args[0]=="list"){
     }else {
         tasks.forEach((task,index) => {
             const progress = task.done?"Complete" : "Pending";
-                console.log(`${index+1}.${task.title} [${progress}]`);
+                console.log(`${index+1}.${task.title} [${progress}] ID:${task.id}`);
         });
     }
 }
@@ -59,4 +59,15 @@ if(args[0]=="done"){
     console.log("Task completed:", task.title);
 }
 
- 
+ if(args[0]=="delete"){
+    const tasks = await loadTasks();
+    const id = Number(args[1]);
+    const task = tasks.find(task => task.id === id);
+    if (!task) { 
+    console.log("Task not found.");
+    process.exit(1);
+    }
+    const updatedTasks = tasks.filter(task =>task.id !== id);
+    await saveTasks(updatedTasks);
+    console.log("Task deleted:",task.title);
+ }
